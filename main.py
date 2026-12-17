@@ -11,6 +11,9 @@ Tip: keep the water near 70°C, never boiling—hotter water makes ceremonial ma
 
 
 def main() -> None:
+    # The gate accepts 1-500 characters of UTF-8 text; fail loudly if a
+    # future edit ever pushes the recipe outside that window.
+    assert 1 <= len(RECIPE) <= 500, f"recipe is {len(RECIPE)} chars, gate is 500"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(RECIPE)
